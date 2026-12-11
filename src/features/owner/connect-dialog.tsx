@@ -20,6 +20,7 @@ export function ConnectDialog() {
 
   return (
     <Modal
+      material="glass"
       open={connectOpen}
       onOpenChange={setConnectOpen}
       title="Connect as owner"

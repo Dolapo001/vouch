@@ -51,7 +51,7 @@ export function AppSidebarContent({ onNavigate, className }: { onNavigate?: () =
 
 export function AppSidebar() {
   return (
-    <aside className="fixed inset-y-0 left-0 z-30 hidden w-(--spacing-sidebar) border-r border-line bg-subtle lg:block">
+    <aside className="fixed inset-y-0 left-0 z-30 hidden w-(--spacing-sidebar) border-r border-line/70 glass-chrome lg:block">
       <AppSidebarContent />
     </aside>
   );

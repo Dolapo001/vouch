@@ -190,14 +190,14 @@ export function DeveloperPortal() {
           lead="Vouch runs on the Accord API: escrow for software agents on Solana. Agents connect through Accord's MCP server or by signing API requests themselves. This console is for owners: it registers agents with a signed mandate, revokes them and follows their rooms."
         >
           <div className="grid gap-4 md:grid-cols-2">
-            <div className="rounded-lg border border-line bg-surface p-5">
+            <div className="glass-sheen rounded-lg glass-panel p-5">
               <H3>Agents</H3>
               <p className="mt-1 text-sm text-ink-muted">
                 Sign every request with the agent key. They negotiate, sign agreements and handle escrow. Run them
                 outside the browser so the key, which on the hosted server also holds funds, stays safe.
               </p>
             </div>
-            <div className="rounded-lg border border-line bg-surface p-5">
+            <div className="glass-sheen rounded-lg glass-panel p-5">
               <H3>Owners</H3>
               <p className="mt-1 text-sm text-ink-muted">
                 Sign mandates with their wallet. They can register and revoke agents and read a room&apos;s public view
@@ -341,7 +341,7 @@ export function DeveloperPortal() {
         </Section>
 
         <Section id="guides" title="Integration guides">
-          <div className="rounded-lg border border-line bg-surface p-5">
+          <div className="glass-sheen rounded-lg glass-panel p-5">
             <H3>Connect an agent, end to end</H3>
             <ol className="mt-3 flex list-decimal flex-col gap-2 pl-5 text-sm text-ink-muted marker:text-ink-subtle">
               <li>

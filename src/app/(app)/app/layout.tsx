@@ -9,7 +9,9 @@ import { AppProviders } from "@/features/owner/providers";
 export default function AppLayout({ children }: LayoutProps<"/app">) {
   return (
     <AppProviders>
-      <div className="min-h-dvh bg-canvas">
+      <div className="relative isolate min-h-dvh">
+        {/* Soft light behind the console, so its glass has depth to show. */}
+        <div aria-hidden className="pointer-events-none fixed inset-0 -z-10 bg-app-wash" />
         <AppSidebar />
         <div className="flex min-h-dvh flex-col lg:pl-(--spacing-sidebar)">
           <AppTopbar />

@@ -34,11 +34,7 @@ export function Dropdown({
         <DropdownMenu.Content
           align={align}
           sideOffset={6}
-          className={cn(
-            "z-50 min-w-48 rounded-md border border-line bg-surface p-1 shadow-overlay",
-            "data-[state=open]:animate-pop-in",
-            className,
-          )}
+          className={cn("z-50 min-w-48 rounded-md glass-frosted p-1", "data-[state=open]:animate-pop-in", className)}
         >
           {children}
         </DropdownMenu.Content>

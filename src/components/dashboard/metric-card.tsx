@@ -38,7 +38,7 @@ export function MetricCard({
     </>
   );
 
-  const cls = "group flex flex-col rounded-lg border border-line bg-surface p-5";
+  const cls = "group glass-sheen glass-panel flex flex-col rounded-lg p-5";
 
   return href ? (
     <Link

@@ -71,7 +71,7 @@ export function RoomList({ owner }: { owner: Owner }) {
       <form
         onSubmit={follow}
         noValidate
-        className="flex flex-col gap-3 rounded-lg border border-line bg-surface p-5 sm:flex-row sm:items-start"
+        className="glass-sheen flex flex-col gap-3 rounded-lg glass-panel p-5 sm:flex-row sm:items-start"
       >
         <Field
           label="Follow a room"

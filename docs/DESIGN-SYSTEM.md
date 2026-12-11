@@ -66,8 +66,10 @@ Utilities in `globals.css`, component `GlassPanel` (`components/ui/glass.tsx`), 
 | Clear optical | `glass-clear` | Architectural structures, hero geometry |
 | Tinted | `glass-tinted` | Confidential overlays |
 | Layered | `<LayeredGlass planes=[…]>` | Depth compositions with pointer parallax |
+| Console chrome | `glass-chrome` | App top bar, sidebar and mobile drawer: frosted over the scrolling page |
+| Console panel | `glass-panel` (+ `glass-sheen`) | App panels and cards: translucent over the `bg-app-wash` backdrop, no blur, pointer rim light |
 
-Rules: only over a background worth seeing through; never on list rows or every card; prefer `frosted-lite` on mobile.
+Rules: only over a background worth seeing through; never on list rows; prefer `frosted-lite` on mobile. In the console the backdrop is `bg-app-wash` (faint peach and sand light, kept under the AA contrast limit). Panels are translucent without blur, so they're cheap enough to repeat. `prefers-reduced-transparency` makes chrome, panels and frosted surfaces solid.
 
 ## Components
 

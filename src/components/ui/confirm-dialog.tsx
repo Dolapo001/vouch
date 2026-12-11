@@ -58,6 +58,7 @@ export function ConfirmDialog({
       open={open}
       onOpenChange={(o) => !busy && onOpenChange(o)}
       dismissible={!busy}
+      material="glass"
       size="sm"
       title={
         <span className="flex items-center gap-2">

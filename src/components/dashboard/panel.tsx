@@ -26,7 +26,7 @@ export function Panel({
     <section
       id={id}
       aria-labelledby={headingId}
-      className={cn("flex min-w-0 scroll-mt-24 flex-col rounded-lg border border-line bg-surface", className)}
+      className={cn("glass-sheen flex min-w-0 scroll-mt-24 flex-col rounded-lg glass-panel", className)}
     >
       <header className="flex items-start justify-between gap-3 border-b border-line px-5 py-4">
         <div className="flex flex-col gap-0.5">

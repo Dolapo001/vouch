@@ -69,6 +69,7 @@ export function MandateDialog({
       open={open}
       onOpenChange={close}
       dismissible={!busy}
+      material="glass"
       size="lg"
       title={existing ? "Sign new limits" : "Register an agent"}
       description={

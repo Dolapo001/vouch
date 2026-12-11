@@ -23,7 +23,7 @@ type ModalProps = {
   trigger?: ReactNode;
   /** Block closing via overlay click / Escape (e.g. while submitting). */
   dismissible?: boolean;
-  /** "glass": layered frosted material for marketing moments (VISUAL-EXPERIENCE-SPEC §5). */
+  /** "glass": frosted material over a blurred page (VISUAL-EXPERIENCE-SPEC §5). Used by the console's dialogs too. */
   material?: "solid" | "glass";
 };
 
