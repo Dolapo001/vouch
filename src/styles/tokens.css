@@ -1,0 +1,179 @@
+/*
+ * Vouch design tokens
+ * ------------------------------------------------------------------
+ * The five brand colours below are fixed. Every other colour value in
+ * the product must be one of these five, or a mix of two of them
+ * (color-mix). Do not add new hues.
+ *
+ * Tailwind v4 reads the `@theme` block and generates utilities from it,
+ * e.g. `bg-canvas`, `text-ink`, `border-line`, `text-display-xl`.
+ */
+
+@theme {
+  /* Remove Tailwind's default palette so only brand tokens exist.
+     `bg-transparent` and `text-current` remain available. */
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  /* --- Brand palette (exact, non-negotiable) ----------------------- */
+  --color-warm-white: #faf7f2;
+  --color-terracotta: #c45c43;
+  --color-peach: #e7b6a5;
+  --color-sand: #e9e1d7;
+  --color-graphite: #292c30;
+
+  /* --- Semantic aliases ------------------------------------------- */
+  /* Surfaces */
+  --color-canvas: var(--color-warm-white); /* page background */
+  --color-surface: var(--color-warm-white); /* raised panels on sand */
+  --color-subtle: color-mix(in oklab, var(--color-sand) 55%, var(--color-warm-white));
+  --color-muted: var(--color-sand); /* cards, section backgrounds */
+  --color-accent-soft: color-mix(in oklab, var(--color-peach) 45%, var(--color-warm-white));
+  --color-inverse: var(--color-graphite); /* strong / dark surfaces */
+
+  /* Text */
+  --color-ink: var(--color-graphite);
+  --color-ink-muted: color-mix(in oklab, var(--color-graphite) 76%, var(--color-warm-white));
+  --color-ink-subtle: color-mix(
+    in oklab,
+    var(--color-graphite) 70%,
+    var(--color-warm-white)
+  ); /* lowest mix passing WCAG AA (4.5:1) on every surface */
+  --color-ink-inverse: var(--color-warm-white);
+
+  /* Lines */
+  --color-line: color-mix(in oklab, var(--color-sand) 70%, var(--color-graphite) 8%);
+  --color-line-strong: color-mix(in oklab, var(--color-graphite) 22%, var(--color-sand));
+
+  /* Action. Exact terracotta is 3.9:1 on warm white: fine for large
+     text, icons and borders, not for small text. `action` is the same
+     hue deepened with graphite so small text on it, and text in it,
+     passes WCAG AA (>= 4.5:1). */
+  --color-action: color-mix(in oklab, var(--color-terracotta) 80%, var(--color-graphite));
+  --color-action-hover: color-mix(in oklab, var(--color-terracotta) 66%, var(--color-graphite));
+  --color-action-fg: var(--color-warm-white);
+  --color-highlight: var(--color-terracotta); /* decorative accents and large display text only */
+  /* Terracotta for small text: passes WCAG AA (4.5:1) on every surface. */
+  --color-highlight-ink: color-mix(in oklab, var(--color-terracotta) 70%, var(--color-graphite));
+
+  /* Focus */
+  --color-focus: var(--color-graphite);
+
+  /* --- Typography -------------------------------------------------- */
+  --font-display: var(--font-newsreader), "Iowan Old Style", Georgia, serif;
+  --font-sans: var(--font-hanken), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "SFMono-Regular", monospace;
+
+  /* Marketing display scale (fluid) */
+  --text-display-2xl: clamp(3.25rem, 2rem + 5.2vw, 7rem);
+  --text-display-2xl--line-height: 0.98;
+  --text-display-2xl--letter-spacing: -0.03em;
+  --text-display-xl: clamp(2.6rem, 1.8rem + 3.4vw, 5rem);
+  --text-display-xl--line-height: 1.02;
+  --text-display-xl--letter-spacing: -0.025em;
+  --text-display-lg: clamp(2.1rem, 1.6rem + 2vw, 3.5rem);
+  --text-display-lg--line-height: 1.06;
+  --text-display-lg--letter-spacing: -0.02em;
+  --text-display-md: clamp(1.7rem, 1.4rem + 1.2vw, 2.5rem);
+  --text-display-md--line-height: 1.12;
+  --text-display-md--letter-spacing: -0.015em;
+
+  /* Editorial body */
+  --text-lede: clamp(1.15rem, 1.05rem + 0.45vw, 1.4rem);
+  --text-lede--line-height: 1.5;
+
+  /* Interface scale (fixed, app) */
+  --text-2xs: 0.6875rem; /* 11 */
+  --text-2xs--line-height: 1rem;
+  --text-xs: 0.75rem; /* 12 */
+  --text-xs--line-height: 1.125rem;
+  --text-sm: 0.875rem; /* 14 */
+  --text-sm--line-height: 1.375rem;
+  --text-base: 1rem; /* 16 */
+  --text-base--line-height: 1.6rem;
+  --text-lg: 1.125rem; /* 18 */
+  --text-lg--line-height: 1.75rem;
+  --text-xl: 1.375rem; /* 22 */
+  --text-xl--line-height: 1.875rem;
+  --text-2xl: 1.75rem; /* 28 */
+  --text-2xl--line-height: 2.25rem;
+
+  /* Eyebrow / overline */
+  --tracking-eyebrow: 0.14em;
+
+  /* --- Shape --------------------------------------------------------
+     Restrained radii: the brand is architectural, not bubbly. */
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+
+  /* --- Elevation (graphite-tinted, soft) --------------------------- */
+  --shadow-hairline: 0 0 0 1px var(--color-line);
+  --shadow-raised: 0 1px 2px rgb(41 44 48 / 0.06), 0 4px 16px -6px rgb(41 44 48 / 0.12);
+  --shadow-overlay: 0 2px 6px rgb(41 44 48 / 0.08), 0 24px 48px -16px rgb(41 44 48 / 0.28);
+
+  /* --- Motion -------------------------------------------------------- */
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
+  --duration-fast: 120ms;
+  --duration-base: 200ms;
+  --duration-slow: 420ms;
+
+  /* --- Layout -------------------------------------------------------- */
+  --container-content: 76rem; /* 1216px marketing max width */
+  --container-prose: 40rem;
+  --spacing-sidebar: 16rem;
+  --spacing-topbar: 3.75rem;
+
+  /* --- Animations ---------------------------------------------------- */
+  --animate-shimmer: shimmer 1.6s linear infinite;
+  --animate-toast-in: toast-in var(--duration-slow) var(--ease-out-quart);
+  --animate-toast-out: toast-out var(--duration-base) ease-in forwards;
+  --animate-fade-in: fade-in var(--duration-base) var(--ease-out-quart);
+  --animate-pop-in: pop-in var(--duration-base) var(--ease-out-quart);
+
+  @keyframes shimmer {
+    from {
+      background-position: 200% 0;
+    }
+    to {
+      background-position: -200% 0;
+    }
+  }
+  @keyframes toast-in {
+    from {
+      transform: translateY(12px);
+      opacity: 0;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+  @keyframes toast-out {
+    to {
+      transform: translateX(16px);
+      opacity: 0;
+    }
+  }
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes pop-in {
+    from {
+      opacity: 0;
+      transform: translateY(4px) scale(0.98);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
