@@ -14,7 +14,7 @@ The hosted server caps a deal at 250 USDC.
 
 | | |
 |---|---|
-| Hosted | `https://vouch-production-99c451fe.up.railway.app`. **Mainnet, real USDC.** |
+| Hosted | `https://accord-production-99c451fe.up.railway.app`. **Mainnet, real USDC.** |
 | Local, for building the UI | `npm install`, then `npm run dev`: `http://127.0.0.1:8787`. No money and no chain. |
 
 Build against the local server. It uses a mock escrow, so `POST /rooms/:id/fund` succeeds without any payment, and a payout address can be any string of 8 to 200 characters.
