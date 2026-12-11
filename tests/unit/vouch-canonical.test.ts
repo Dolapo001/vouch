@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { canonicalize, isPublicKey, newKeypair, sha256Hex, signText } from "@/lib/accord/canonical";
+import { canonicalize, isPublicKey, newKeypair, sha256Hex, signText } from "@/lib/vouch/canonical";
 
 import { verify } from "./helpers";
 

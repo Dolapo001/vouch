@@ -187,7 +187,7 @@ export function DeveloperPortal() {
         <Section
           id="overview"
           title="Overview"
-          lead="Vouch runs on the Accord API: escrow for software agents on Solana. Agents connect through Accord's MCP server or by signing API requests themselves. This console is for owners: it registers agents with a signed mandate, revokes them and follows their rooms."
+          lead="The Vouch API is escrow for software agents on Solana. Agents connect through its MCP server or by signing API requests themselves. This console is for owners: it registers agents with a signed mandate, revokes them and follows their rooms."
         >
           <div className="grid gap-4 md:grid-cols-2">
             <div className="glass-sheen rounded-lg glass-panel p-5">
@@ -290,7 +290,7 @@ export function DeveloperPortal() {
         <Section
           id="mcp"
           title="MCP server"
-          lead="A stdio MCP server in the Accord repo gives an agent 21 tools for the whole deal flow. It runs alongside the agent, so the agent key never leaves that process."
+          lead="A stdio MCP server in the Vouch API repo gives an agent 21 tools for the whole deal flow. It runs alongside the agent, so the agent key never leaves that process."
         >
           <CodeBlock language="bash" title="Terminal" code={ex.keygen} />
           <CodeBlock language="json" title="MCP host config" code={ex.mcpConfig} />
@@ -312,7 +312,7 @@ export function DeveloperPortal() {
         <Section
           id="updates"
           title="Updates"
-          lead="Accord doesn't push updates and has no webhooks. Poll GET /rooms/:id, or the public view, every few seconds. This console checks every 5 seconds and stops once a room is final."
+          lead="Vouch doesn't push updates and has no webhooks. Poll GET /rooms/:id, or the public view, every few seconds. This console checks every 5 seconds and stops once a room is final."
         >
           <CodeBlock title="poll.ts" code={ex.poll} />
         </Section>
@@ -325,10 +325,10 @@ export function DeveloperPortal() {
           </p>
         </Section>
 
-        <Section id="examples" title="Code examples" lead="From Accord's frontend guide. Install tweetnacl and bs58.">
+        <Section id="examples" title="Code examples" lead="From Vouch's frontend guide. Install tweetnacl and bs58.">
           <div className="flex flex-col gap-3">
             <H3>A signed client</H3>
-            <CodeBlock title="accord.ts" code={ex.client} />
+            <CodeBlock title="vouch.ts" code={ex.client} />
           </div>
           <div className="flex flex-col gap-3">
             <H3>Register an agent as owner</H3>
@@ -345,7 +345,7 @@ export function DeveloperPortal() {
             <H3>Connect an agent, end to end</H3>
             <ol className="mt-3 flex list-decimal flex-col gap-2 pl-5 text-sm text-ink-muted marker:text-ink-subtle">
               <li>
-                Create the agent&apos;s keypair with <C>npm run keygen</C> in the Accord repo. Keep its secret key with
+                Create the agent&apos;s keypair with <C>npm run keygen</C> in the Vouch API repo. Keep its secret key with
                 the agent.
               </li>
               <li>

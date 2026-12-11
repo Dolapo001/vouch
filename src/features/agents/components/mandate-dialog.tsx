@@ -10,8 +10,8 @@ import { Field, Input, Textarea } from "@/components/ui/field";
 import { Modal } from "@/components/ui/modal";
 import { Select } from "@/components/ui/select";
 import type { Owner } from "@/features/owner/owner-context";
-import { isLocalAccord } from "@/lib/accord/config";
-import type { Mandate } from "@/lib/accord/schemas";
+import { isLocalVouch } from "@/lib/vouch/config";
+import type { Mandate } from "@/lib/vouch/schemas";
 
 import { emptyMandateForm, mandateFormSchema, toFormValues, type MandateFormValues } from "../schemas";
 import { useAgentActions } from "../use-agent-actions";
@@ -75,7 +75,7 @@ export function MandateDialog({
       description={
         existing
           ? "Your wallet signs a new mandate for this agent. It replaces the current one."
-          : "Your wallet signs a mandate: the limits this agent may act within. Accord enforces them on every deal."
+          : "Your wallet signs a mandate: the limits this agent may act within. Vouch enforces them on every deal."
       }
       footer={
         <>
@@ -96,7 +96,7 @@ export function MandateDialog({
           hint={
             existing
               ? undefined
-              : "From the agent's own setup, for example `npm run keygen` in the Accord repo. Never paste a private key."
+              : "From the agent's own setup, for example `npm run keygen` in the Vouch API repo. Never paste a private key."
           }
         >
           <Input
@@ -152,7 +152,7 @@ export function MandateDialog({
               label="Maximum per deal (USDC)"
               required
               error={errors.maxTotal?.message}
-              hint={isLocalAccord ? "When buying." : "When buying. The hosted server also caps every deal."}
+              hint={isLocalVouch ? "When buying." : "When buying. The hosted server also caps every deal."}
             >
               <Input inputMode="decimal" autoComplete="off" placeholder="25" {...register("maxTotal")} />
             </Field>
@@ -186,7 +186,7 @@ export function MandateDialog({
         </Field>
 
         <p className="text-xs text-ink-subtle">
-          The mandate, including these limits and your owner key, is stored by the Accord server. It isn&apos;t private.
+          The mandate, including these limits and your owner key, is stored by the Vouch server. It isn&apos;t private.
         </p>
       </form>
     </Modal>

@@ -44,7 +44,7 @@ export function AgentDetail({ owner, id }: { owner: Owner; id: string }) {
         <EmptyState
           variant="page"
           title="Not registered from this browser"
-          description="Accord doesn't let an owner read an agent's mandate back, so the console can only show agents you registered here, with the wallet that's connected now."
+          description="Vouch doesn't let an owner read an agent's mandate back, so the console can only show agents you registered here, with the wallet that's connected now."
           action={
             <Button asChild variant="outline">
               <Link href="/app/agents">All agents</Link>
@@ -88,7 +88,7 @@ export function AgentDetail({ owner, id }: { owner: Owner; id: string }) {
       <div className="grid gap-6 lg:grid-cols-3">
         <Panel
           title="Mandate"
-          description="What you signed. Accord checks every deal against it."
+          description="What you signed. Vouch checks every deal against it."
           className="lg:col-span-2"
         >
           <DetailList
@@ -135,7 +135,7 @@ export function AgentDetail({ owner, id }: { owner: Owner; id: string }) {
             ]}
           />
           <p className="border-t border-line px-5 py-3 text-xs text-ink-muted">
-            Kept in this browser. Accord doesn&apos;t let owners read agents back, and can&apos;t show this agent&apos;s
+            Kept in this browser. Vouch doesn&apos;t let owners read agents back, and can&apos;t show this agent&apos;s
             rooms to you. Add room ids under Deal Rooms to follow them.
           </p>
         </Panel>
@@ -148,7 +148,7 @@ export function AgentDetail({ owner, id }: { owner: Owner; id: string }) {
         onOpenChange={setRevoking}
         tone="danger"
         title={`Revoke ${shortKey(a.agent)}?`}
-        description="Your wallet signs the revocation. The agent loses its mandate straight away, and Accord won't let it be registered again, even by you."
+        description="Your wallet signs the revocation. The agent loses its mandate straight away, and Vouch won't let it be registered again, even by you."
         confirmLabel="Sign and revoke"
         onConfirm={async () => {
           await revoke.mutateAsync(a.agent);
@@ -159,7 +159,7 @@ export function AgentDetail({ owner, id }: { owner: Owner; id: string }) {
         open={forgetting}
         onOpenChange={setForgetting}
         title="Remove this agent from this browser?"
-        description="It stays revoked on Accord. This only clears it from your list here."
+        description="It stays revoked on Vouch. This only clears it from your list here."
         confirmLabel="Remove"
         onConfirm={() => {
           saved.forgetAgent(owner.publicKey, a.agent);

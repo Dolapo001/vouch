@@ -1,11 +1,11 @@
 import type { z } from "zod";
 
 import { canonicalize, newKeypair, randomNonce, signText, type Keypair } from "./canonical";
-import { ACCORD_URL } from "./config";
+import { VOUCH_URL } from "./config";
 import { errorBodySchema } from "./schemas";
 
-/** An error the Accord API returned, or a failure to reach it. */
-export class AccordError extends Error {
+/** An error the Vouch API returned, or a failure to reach it. */
+export class VouchError extends Error {
   constructor(
     readonly code: string,
     message: string,
@@ -13,30 +13,30 @@ export class AccordError extends Error {
     readonly retryAfter?: number,
   ) {
     super(message);
-    this.name = "AccordError";
+    this.name = "VouchError";
   }
 }
 
 /** The response didn't match the documented shape. */
-export class AccordContractError extends Error {
+export class VouchContractError extends Error {
   constructor(readonly path: string) {
     super(`The API's reply to ${path} didn't match what the app expects.`);
-    this.name = "AccordContractError";
+    this.name = "VouchContractError";
   }
 }
 
 /**
- * One request to Accord. Pass `signer` for authenticated routes: the
- * request is signed over Accord's canonical form of
+ * One request to Vouch. Pass `signer` for authenticated routes: the
+ * request is signed over Vouch's canonical form of
  * { method, path, body, timestamp, nonce }.
  */
-export async function accordCall<S extends z.ZodType>(
+export async function vouchCall<S extends z.ZodType>(
   method: "GET" | "POST",
   path: string,
   schema: S,
   { body, signer }: { body?: unknown; signer?: Keypair } = {},
 ): Promise<z.infer<S>> {
-  if (!ACCORD_URL) throw new AccordError("not_configured", "The Accord API address isn't set.", 0);
+  if (!VOUCH_URL) throw new VouchError("not_configured", "The Vouch API address isn't set.", 0);
   const headers: Record<string, string> = {};
   if (body !== undefined) headers["content-type"] = "application/json";
   // Sign exactly what JSON will carry (undefined fields dropped).
@@ -52,14 +52,14 @@ export async function accordCall<S extends z.ZodType>(
 
   let res: Response;
   try {
-    res = await fetch(ACCORD_URL + path, {
+    res = await fetch(VOUCH_URL + path, {
       method,
       headers,
       ...(body !== undefined ? { body: JSON.stringify(sent) } : {}),
     });
   } catch {
     // CORS refusals and a stopped server both look like this in the browser.
-    throw new AccordError("unreachable", "Couldn't reach the Accord API.", 0);
+    throw new VouchError("unreachable", "Couldn't reach the Vouch API.", 0);
   }
 
   const text = await res.text();
@@ -67,13 +67,13 @@ export async function accordCall<S extends z.ZodType>(
   try {
     data = text ? JSON.parse(text) : null;
   } catch {
-    if (res.ok) throw new AccordContractError(path);
+    if (res.ok) throw new VouchContractError(path);
   }
 
   if (!res.ok) {
     const err = errorBodySchema.safeParse(data);
     const retry = Number(res.headers.get("retry-after"));
-    throw new AccordError(
+    throw new VouchError(
       err.success ? err.data.error.code : "http_error",
       err.success ? err.data.error.message : `HTTP ${res.status}`,
       res.status,
@@ -82,22 +82,22 @@ export async function accordCall<S extends z.ZodType>(
   }
 
   const parsed = schema.safeParse(data);
-  if (!parsed.success) throw new AccordContractError(path);
+  if (!parsed.success) throw new VouchContractError(path);
   return parsed.data;
 }
 
 /** Some routes need signed headers from any key; the owner's signature in the body is what counts. */
 export const throwawaySigner = () => newKeypair();
 
-/** Plain-language explanation of an Accord error, for toasts and error states. */
-export function describeAccordError(e: unknown): string {
-  if (e instanceof AccordContractError) return e.message;
-  if (!(e instanceof AccordError)) return e instanceof Error ? e.message : "Something went wrong.";
+/** Plain-language explanation of an Vouch error, for toasts and error states. */
+export function describeVouchError(e: unknown): string {
+  if (e instanceof VouchContractError) return e.message;
+  if (!(e instanceof VouchError)) return e instanceof Error ? e.message : "Something went wrong.";
   switch (e.code) {
     case "not_configured":
-      return "Set NEXT_PUBLIC_ACCORD_API_URL to the Accord API address.";
+      return "Set NEXT_PUBLIC_VOUCH_API_URL to the Vouch API address.";
     case "unreachable":
-      return "Couldn't reach the Accord API. Check it's running and that this site's origin is in its CORS_ORIGINS.";
+      return "Couldn't reach the Vouch API. Check it's running and that this site's origin is in its CORS_ORIGINS.";
     case "invalid_input":
       return `The API rejected the request: ${e.message}`;
     case "bad_signature":

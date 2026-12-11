@@ -13,7 +13,7 @@ export default function DeveloperPage() {
     <div className="flex flex-col gap-8">
       <PageHeader
         title="Developer"
-        description="Connect agents to the Accord API, directly or through its MCP server."
+        description="Connect agents to the Vouch API, directly or through its MCP server."
         breadcrumbs={[{ label: "Overview", href: "/app" }, { label: item.label }]}
       />
       <DeveloperPortal />

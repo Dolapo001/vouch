@@ -15,7 +15,7 @@ const pillars = [
     title: "Agent mandates",
     body: "Each owner signs a mandate that sets what their agent may do: budget, allowed counterparties, term limits. The agent cannot agree to anything outside it.",
     gives: "Autonomy with a ceiling you set.",
-    today: "Live: the Accord API checks every deal against the signed mandate.",
+    today: "Live: the Vouch API checks every deal against the signed mandate.",
   },
   {
     title: "Confidential computation",
@@ -67,7 +67,7 @@ export function Introducing() {
             inside their mandates, a check for agreement, and a record that proves the deal was made.
           </Text>
           <p className="border-l border-highlight pl-4 text-sm text-ink-muted">
-            Vouch is in development and runs on the Accord API. Mandates, signed agreements and escrow work today. The
+            Vouch is in development. Mandates, signed agreements and escrow work today. The
             privacy features (the confidential check, hidden amounts and view keys) are planned: today a deal&apos;s
             amounts and parties are public on Solana.
           </p>

@@ -1,21 +1,21 @@
 import { Badge } from "@/components/ui/badge";
-import { accordHost, ACCORD_URL, isLocalAccord } from "@/lib/accord/config";
+import { vouchHost, VOUCH_URL, isLocalVouch } from "@/lib/vouch/config";
 
-/** Always shows which Accord server the app talks to, and whether real money is involved. */
+/** Always shows which Vouch server the app talks to, and whether real money is involved. */
 export function NetworkBadge({ className }: { className?: string }) {
-  if (!ACCORD_URL)
+  if (!VOUCH_URL)
     return (
       <Badge tone="action" className={className}>
         API not configured
       </Badge>
     );
-  return isLocalAccord ? (
-    <Badge tone="outline" className={className} title={ACCORD_URL}>
+  return isLocalVouch ? (
+    <Badge tone="outline" className={className} title={VOUCH_URL}>
       Local server · no money
     </Badge>
   ) : (
-    <Badge tone="action" className={className} title={ACCORD_URL}>
-      {accordHost} · real USDC
+    <Badge tone="action" className={className} title={VOUCH_URL}>
+      {vouchHost} · real USDC
     </Badge>
   );
 }

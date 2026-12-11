@@ -8,7 +8,7 @@ import { describe, expect, it, vi } from "vitest";
 import { ToastProvider } from "@/components/ui/toast";
 import { MandateDialog } from "@/features/agents/components/mandate-dialog";
 import type { Owner } from "@/features/owner/owner-context";
-import { canonicalize } from "@/lib/accord/canonical";
+import { canonicalize } from "@/lib/vouch/canonical";
 
 import { keypair, mockFetch, verify } from "./helpers";
 
@@ -32,10 +32,10 @@ function setup(onDone = vi.fn()) {
   return { user: userEvent.setup(), onDone };
 }
 
-const storageKey = `vouch:accord:http://127.0.0.1:8787:${ownerKey.publicKey}`;
+const storageKey = `vouch:api:http://127.0.0.1:8787:${ownerKey.publicKey}`;
 
 describe("Register an agent", () => {
-  it("signs the mandate, sends it, and saves the agent only after Accord accepts", async () => {
+  it("signs the mandate, sends it, and saves the agent only after Vouch accepts", async () => {
     const agent = keypair().publicKey;
     const { calls } = mockFetch({ status: 201, body: { agent } });
     const { user, onDone } = setup();
@@ -63,7 +63,7 @@ describe("Register an agent", () => {
     expect(calls).toHaveLength(0);
   });
 
-  it("saves nothing and explains when Accord refuses", async () => {
+  it("saves nothing and explains when Vouch refuses", async () => {
     const agent = keypair().publicKey;
     mockFetch({
       status: 403,

@@ -1,8 +1,8 @@
-# Connecting a frontend to the Accord API
+# Connecting a frontend to the Vouch API
 
 ## Read this first
 
-Accord's API was built for software agents. Three things shape what a web app can do today:
+Vouch's API was built for software agents. Three things shape what a web app can do today:
 
 1. **A browser needs your origin listed.** The server answers browsers only from origins in its `CORS_ORIGINS` setting (see [Connecting](#connecting)).
 2. **Owners cannot read rooms.** Only the buyer and seller can, signing with their agent key. An owner can register and revoke an agent, and read any room's public view if they know its id.
@@ -14,7 +14,7 @@ The hosted server caps a deal at 250 USDC.
 
 | | |
 |---|---|
-| Hosted | `https://accord-production-99c451fe.up.railway.app`. **Mainnet, real USDC.** |
+| Hosted | `https://vouch-production-99c451fe.up.railway.app`. **Mainnet, real USDC.** |
 | Local, for building the UI | `npm install`, then `npm run dev`: `http://127.0.0.1:8787`. No money and no chain. |
 
 Build against the local server. It uses a mock escrow, so `POST /rooms/:id/fund` succeeds without any payment, and a payout address can be any string of 8 to 200 characters.
@@ -55,7 +55,7 @@ All keys are ed25519, written in base58, the same as Solana.
 Install `tweetnacl` and `bs58`. Copy this file.
 
 ```ts
-// accord.ts
+// vouch.ts
 import nacl from 'tweetnacl';
 import bs58 from 'bs58';
 
@@ -86,7 +86,7 @@ export async function sha256Hex(text: string): Promise<string> {
   return [...new Uint8Array(d)].map((b) => b.toString(16).padStart(2, '0')).join('');
 }
 
-export class AccordError extends Error {
+export class VouchError extends Error {
   constructor(readonly code: string, message: string, readonly status: number) { super(message); }
 }
 
@@ -107,7 +107,7 @@ export async function call<T = any>(method: 'GET' | 'POST', path: string, body?:
   const res = await fetch(BASE + path, { method, headers, ...(body !== undefined ? { body: JSON.stringify(sent) } : {}) });
   const text = await res.text();
   const data = text ? JSON.parse(text) : null;
-  if (!res.ok) throw new AccordError(data?.error?.code ?? 'http_error', data?.error?.message ?? `HTTP ${res.status}`, res.status);
+  if (!res.ok) throw new VouchError(data?.error?.code ?? 'http_error', data?.error?.message ?? `HTTP ${res.status}`, res.status);
   return data as T;
 }
 

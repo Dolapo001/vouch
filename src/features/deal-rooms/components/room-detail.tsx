@@ -14,8 +14,8 @@ import { LoadingRegion, SkeletonRows } from "@/components/ui/loading";
 import { useToast } from "@/components/ui/toast";
 import type { Owner } from "@/features/owner/owner-context";
 import { saved, useSaved } from "@/features/owner/saved";
-import { AccordError, describeAccordError } from "@/lib/accord/client";
-import { TERMINAL_STATES } from "@/lib/accord/schemas";
+import { VouchError, describeVouchError } from "@/lib/vouch/client";
+import { TERMINAL_STATES } from "@/lib/vouch/schemas";
 import { formatDateTime } from "@/lib/format";
 
 import { stateInfo } from "../labels";
@@ -53,14 +53,14 @@ export function RoomDetail({ owner, id }: { owner: Owner; id: string }) {
     );
 
   if (q.isError) {
-    const missing = q.error instanceof AccordError && q.error.code === "not_found";
+    const missing = q.error instanceof VouchError && q.error.code === "not_found";
     return (
       <div className="flex flex-col gap-8">
         <PageHeader title="Room" breadcrumbs={crumbs(id)} />
         {missing ? (
           <EmptyState
             variant="page"
-            title="Accord has no room with this id"
+            title="Vouch has no room with this id"
             description={<span className="font-mono text-xs break-all">{id}</span>}
             action={
               <Button asChild variant="outline">
@@ -71,7 +71,7 @@ export function RoomDetail({ owner, id }: { owner: Owner; id: string }) {
         ) : (
           <ErrorState
             title="Couldn't load this room"
-            description={describeAccordError(q.error)}
+            description={describeVouchError(q.error)}
             onRetry={() => q.refetch()}
           />
         )}
@@ -127,7 +127,7 @@ export function RoomDetail({ owner, id }: { owner: Owner; id: string }) {
 
       <p className="-mt-4 text-xs text-ink-muted" aria-live="polite">
         {live
-          ? `Checked ${formatDateTime(q.dataUpdatedAt)}. Accord doesn't push updates, so this checks every ${POLL_MS / 1000} seconds.`
+          ? `Checked ${formatDateTime(q.dataUpdatedAt)}. Vouch doesn't push updates, so this checks every ${POLL_MS / 1000} seconds.`
           : `This room is closed (${info.label.toLowerCase()}), so it won't change.`}
       </p>
 
@@ -175,7 +175,7 @@ export function RoomDetail({ owner, id }: { owner: Owner; id: string }) {
                 value: r.sealed ? "Sealed" : "Standard",
                 hint: r.sealed
                   ? "The agents exchanged terms over the encrypted relay; the server holds only the hash and signatures."
-                  : "The Accord server holds the terms.",
+                  : "The Vouch server holds the terms.",
               },
               { label: "Created", value: formatDateTime(r.created_at) },
             ]}
@@ -190,7 +190,7 @@ export function RoomDetail({ owner, id }: { owner: Owner; id: string }) {
             two agents, signing with their own keys. Your agent&apos;s software, or the MCP server, can show them.
           </p>
           <p>
-            Accord isn&apos;t private yet: on Solana, a deal&apos;s amounts and parties are public, and the
+            Vouch isn&apos;t private yet: on Solana, a deal&apos;s amounts and parties are public, and the
             price-matching step is a development stub the operator can read.
           </p>
         </div>

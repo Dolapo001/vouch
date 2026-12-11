@@ -2,15 +2,15 @@
 
 import { useQueries, useQuery } from "@tanstack/react-query";
 
-import { accord } from "@/lib/accord/api";
-import { TERMINAL_STATES, type PublicRoom } from "@/lib/accord/schemas";
+import { vouch } from "@/lib/vouch/api";
+import { TERMINAL_STATES, type PublicRoom } from "@/lib/vouch/schemas";
 
-/** Accord doesn't push updates; poll the public view until the room can't change. */
+/** Vouch doesn't push updates; poll the public view until the room can't change. */
 export const POLL_MS = 5_000;
 
 export const roomQuery = (id: string) => ({
   queryKey: ["public-room", id] as const,
-  queryFn: () => accord.publicRoom(id),
+  queryFn: () => vouch.publicRoom(id),
   refetchInterval: (q: { state: { data?: PublicRoom } }) =>
     q.state.data && TERMINAL_STATES.includes(q.state.data.state) ? false : POLL_MS,
 });

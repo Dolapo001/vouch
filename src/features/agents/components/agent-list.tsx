@@ -37,14 +37,14 @@ export function AgentList({ owner }: { owner: Owner }) {
           variant="page"
           icon={<Bot />}
           title="No agents registered from this browser"
-          description="Register an agent by signing a mandate for its public key. Accord can't list an owner's agents, so this list only shows agents registered here."
+          description="Register an agent by signing a mandate for its public key. Vouch can't list an owner's agents, so this list only shows agents registered here."
           action={add}
         />
       ) : (
         <>
           <div className="flex flex-wrap items-center justify-between gap-3">
             <p className="text-sm text-ink-muted">
-              Agents registered from this browser. Accord can&apos;t list an owner&apos;s agents.
+              Agents registered from this browser. Vouch can&apos;t list an owner&apos;s agents.
             </p>
             {add}
           </div>

@@ -52,7 +52,7 @@ export function Developers() {
             </ul>
           </div>
           <p className="mt-2 text-sm text-ink-inverse/65">
-            Runs on the Accord API and its MCP server, documented in the app.
+            Runs on the Vouch API and its MCP server, documented in the app.
           </p>
         </div>
 

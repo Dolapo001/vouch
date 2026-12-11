@@ -1,5 +1,5 @@
 import type { SavedAgent } from "@/features/owner/saved";
-import type { ItemType, MandateRole } from "@/lib/accord/schemas";
+import type { ItemType, MandateRole } from "@/lib/vouch/schemas";
 
 export type AgentStatus = "active" | "expired" | "revoked";
 

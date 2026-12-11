@@ -1,11 +1,11 @@
 import { Check } from "lucide-react";
 
-import type { RoomState } from "@/lib/accord/schemas";
+import type { RoomState } from "@/lib/vouch/schemas";
 import { cn } from "@/lib/utils";
 
 import { MAIN_PATH, stateInfo } from "../labels";
 
-/** Where the room is on Accord's lifecycle. Off-path endings are shown as the last step. */
+/** Where the room is on Vouch's lifecycle. Off-path endings are shown as the last step. */
 export function RoomProgress({ state }: { state: RoomState }) {
   const offPath = !MAIN_PATH.includes(state);
   // Only these are certain from the public view.

@@ -1,7 +1,7 @@
 import type { Status } from "@/components/ui/badge";
-import type { RoomState } from "@/lib/accord/schemas";
+import type { RoomState } from "@/lib/vouch/schemas";
 
-/** Accord's room states, in plain language (frontend.md, "A deal, screen by screen"). */
+/** Vouch's room states, in plain language (frontend.md, "A deal, screen by screen"). */
 export const stateInfo: Record<RoomState, { label: string; detail: string; badge: Status }> = {
   open: { label: "Open", detail: "One side created the room. Waiting for the other to join.", badge: "pending" },
   negotiating: {

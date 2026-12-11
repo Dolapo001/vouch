@@ -2,11 +2,11 @@
 
 import { useSyncExternalStore } from "react";
 
-import { ACCORD_URL } from "@/lib/accord/config";
-import type { Mandate } from "@/lib/accord/schemas";
+import { VOUCH_URL } from "@/lib/vouch/config";
+import type { Mandate } from "@/lib/vouch/schemas";
 
 /**
- * What this browser remembers for an owner. Accord has no way for an
+ * What this browser remembers for an owner. Vouch has no way for an
  * owner to list their agents or rooms, so the console keeps them here,
  * per owner and per API address.
  */
@@ -21,7 +21,7 @@ export type SavedRoom = { id: string; addedAt: number };
 export type SavedData = { agents: SavedAgent[]; rooms: SavedRoom[] };
 
 const EMPTY: SavedData = { agents: [], rooms: [] };
-const keyFor = (owner: string) => `vouch:accord:${ACCORD_URL}:${owner}`;
+const keyFor = (owner: string) => `vouch:api:${VOUCH_URL}:${owner}`;
 
 const cache = new Map<string, SavedData>();
 const listeners = new Set<() => void>();
@@ -57,7 +57,7 @@ function write(owner: string, next: SavedData) {
 
 if (typeof window !== "undefined") {
   window.addEventListener("storage", (e) => {
-    if (e.key?.startsWith("vouch:accord:")) {
+    if (e.key?.startsWith("vouch:api:")) {
       cache.delete(e.key);
       listeners.forEach((l) => l());
     }

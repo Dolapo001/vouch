@@ -1,12 +1,12 @@
 import { defineConfig, devices } from "@playwright/test";
 
 /**
- * Journeys run against the production build and a LOCAL Accord server
+ * Journeys run against the production build and a LOCAL Vouch server
  * (mock escrow, no money). Never point these at the hosted server.
- * ACCORD_DIR: path to the Accord repo (default ../accord).
+ * VOUCH_DIR: path to the Vouch API repo (default ../vouch-api).
  */
-const ACCORD_URL = "http://127.0.0.1:8787";
-const accordDir = process.env.ACCORD_DIR ?? "../accord";
+const VOUCH_URL = "http://127.0.0.1:8787";
+const vouchDir = process.env.VOUCH_DIR ?? "../vouch-api";
 
 export default defineConfig({
   testDir: "tests/e2e",
@@ -22,8 +22,8 @@ export default defineConfig({
   ],
   webServer: [
     {
-      command: `cd ${JSON.stringify(accordDir)} && CORS_ORIGINS=http://localhost:3000 npm run dev`,
-      url: `${ACCORD_URL}/health`,
+      command: `cd ${JSON.stringify(vouchDir)} && CORS_ORIGINS=http://localhost:3000 npm run dev`,
+      url: `${VOUCH_URL}/health`,
       reuseExistingServer: true,
       timeout: 60_000,
     },
@@ -32,7 +32,7 @@ export default defineConfig({
       url: "http://localhost:3000",
       reuseExistingServer: true,
       timeout: 300_000,
-      env: { NEXT_PUBLIC_ACCORD_API_URL: ACCORD_URL },
+      env: { NEXT_PUBLIC_VOUCH_API_URL: VOUCH_URL },
     },
   ],
 });

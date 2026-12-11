@@ -31,7 +31,7 @@ src/
 │
 ├── config/                      Static config: site metadata, marketing nav, app nav
 ├── lib/                         Helpers: cn(), fonts, tokens, gsap, format, use-now
-│   └── accord/                  Accord API: config, canonical JSON + signing, Zod schemas, client, owner endpoints
+│   └── vouch/                  Vouch API: config, canonical JSON + signing, Zod schemas, client, owner endpoints
 ├── schemas/                     Shared Zod building blocks
 ├── styles/tokens.css            Design tokens (source of truth)
 └── types/                       Shared, product-agnostic types
@@ -40,24 +40,24 @@ src/
 ## Layers and dependency direction
 
 ```
-app/  →  features/  →  components/{layout,motion,ui}  →  lib/ (incl. lib/accord)
+app/  →  features/  →  components/{layout,motion,ui}  →  lib/ (incl. lib/vouch)
                                                         →  schemas/, types/
 ```
 
 - `components/ui` never imports from `features` or `config`.
-- `features/*` own their UI, form schemas and TanStack Query hooks; every network call goes through `lib/accord`.
+- `features/*` own their UI, form schemas and TanStack Query hooks; every network call goes through `lib/vouch`.
 - Pages compose features; they don't hold logic.
 
 ## Backend integration (Phase 07)
 
-The backend is the **Accord API** ([docs/backend/ACCORD-API.md](backend/ACCORD-API.md)). The app is an **owner console**:
+The backend is the **Vouch API** ([docs/backend/VOUCH-API.md](backend/VOUCH-API.md)). The app is an **owner console**:
 
-- `lib/accord/client.ts` makes every request, signs authenticated ones (ed25519 over Accord's canonical JSON), validates responses with Zod and turns errors into plain language.
-- `lib/accord/api.ts` holds the only endpoints an owner uses: `GET /health`, `POST /agents`, `POST /agents/:agent/revoke`, `GET /public/rooms/:id`.
+- `lib/vouch/client.ts` makes every request, signs authenticated ones (ed25519 over Vouch's canonical JSON), validates responses with Zod and turns errors into plain language.
+- `lib/vouch/api.ts` holds the only endpoints an owner uses: `GET /health`, `POST /agents`, `POST /agents/:agent/revoke`, `GET /public/rooms/:id`.
 - `features/owner/` connects the owner's wallet (Solana wallet adapter, our own dialog) or, against a local API address only, a test key kept in the browser. Owners can't list agents or rooms, so `saved.ts` keeps them in `localStorage`, per owner and per API address.
-- Server state uses TanStack Query. Rooms are polled every 5 seconds until they reach a final state; Accord has no push updates.
-- Nothing is saved or shown as done until Accord confirms it.
-- `NEXT_PUBLIC_ACCORD_API_URL` is the only setting (see `.env.example`). No secrets in the client: agent keys stay with the agents.
+- Server state uses TanStack Query. Rooms are polled every 5 seconds until they reach a final state; Vouch has no push updates.
+- Nothing is saved or shown as done until Vouch confirms it.
+- `NEXT_PUBLIC_VOUCH_API_URL` is the only setting (see `.env.example`). No secrets in the client: agent keys stay with the agents.
 
 ## Marketing vs application
 

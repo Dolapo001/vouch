@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-/** Types from Accord's frontend.md and src/domain (repo @ 886ceb5). */
+/** Types from Vouch's frontend.md and src/domain (repo @ 886ceb5). */
 
 export const ROOM_STATES = [
   "open",
@@ -22,7 +22,7 @@ export type ItemType = (typeof ITEM_TYPES)[number];
 
 export type MandateRole = "buyer" | "seller" | "both";
 
-/** What the owner signs. Field names are Accord's. */
+/** What the owner signs. Field names are Vouch's. */
 export type Mandate = {
   owner: string;
   agent: string;

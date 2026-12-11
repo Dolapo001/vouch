@@ -2,8 +2,8 @@ import type { NextConfig } from "next";
 
 const isDev = process.env.NODE_ENV !== "production";
 
-/** Origins the browser may call: the Accord API and, if set, the error-report collector. */
-const connect = [process.env.NEXT_PUBLIC_ACCORD_API_URL, process.env.NEXT_PUBLIC_ERROR_REPORT_URL]
+/** Origins the browser may call: the Vouch API and, if set, the error-report collector. */
+const connect = [process.env.NEXT_PUBLIC_VOUCH_API_URL, process.env.NEXT_PUBLIC_ERROR_REPORT_URL]
   .filter((u): u is string => !!u)
   .map((u) => {
     try {

@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 
-import { call, newKey, registerAgent } from "./accord";
+import { call, newKey, registerAgent } from "./vouch";
 
 test.describe.configure({ mode: "serial" });
 
@@ -25,7 +25,7 @@ test("owner registers an agent, follows its room live, then revokes it", async (
   await expect(page).toHaveURL(new RegExp(`/app/agents/${buyer.publicKey}$`));
   await expect(page.getByText("Active").first()).toBeVisible();
 
-  // Accord accepted the mandate: the agent can now act. Its counterparty is set up directly.
+  // Vouch accepted the mandate: the agent can now act. Its counterparty is set up directly.
   await registerAgent(seller, "seller");
   const opened = await call("POST", "/rooms", { counterparty: seller.publicKey, role: "buyer" }, buyer);
   expect(opened.status).toBeLessThan(300);
@@ -45,7 +45,7 @@ test("owner registers an agent, follows its room live, then revokes it", async (
   await expect(page.getByText("You're already following that room.")).toBeVisible();
   await page.getByLabel("Follow a room").fill("00000000-0000-0000-0000-000000000000");
   await page.getByRole("button", { name: "Follow", exact: true }).click();
-  await expect(page.getByText("Accord has no room with that id.")).toBeVisible();
+  await expect(page.getByText("Vouch has no room with that id.")).toBeVisible();
 
   // 3. The detail view follows the room as it changes (polled every 5 s).
   await row.getByRole("link").first().click();
@@ -56,7 +56,7 @@ test("owner registers an agent, follows its room live, then revokes it", async (
   expect((await call("POST", `/rooms/${roomId}/cancel`, undefined, buyer)).status).toBeLessThan(300);
   await expect(page.getByText("Cancelled").first()).toBeVisible({ timeout: 15_000 });
 
-  // 4. Revoke: confirmed, signed, and enforced by Accord.
+  // 4. Revoke: confirmed, signed, and enforced by Vouch.
   await page.goto(`/app/agents/${buyer.publicKey}`);
   await page.getByRole("button", { name: "Revoke" }).click();
   await page.getByRole("button", { name: "Sign and revoke" }).click();
@@ -80,9 +80,9 @@ test("the mandate form refuses a pasted private key and sends nothing", async ({
   expect(posts).toHaveLength(0);
 });
 
-test("a room Accord doesn't have shows a clear empty state", async ({ page }) => {
+test("a room Vouch doesn't have shows a clear empty state", async ({ page }) => {
   await page.goto("/app/agents");
   await connectTestKey(page);
   await page.goto("/app/deal-rooms/does-not-exist");
-  await expect(page.getByText("Accord has no room with this id")).toBeVisible();
+  await expect(page.getByText("Vouch has no room with this id")).toBeVisible();
 });

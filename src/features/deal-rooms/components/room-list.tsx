@@ -14,7 +14,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { useToast } from "@/components/ui/toast";
 import type { Owner } from "@/features/owner/owner-context";
 import { saved, useSaved } from "@/features/owner/saved";
-import { AccordError, describeAccordError } from "@/lib/accord/client";
+import { VouchError, describeVouchError } from "@/lib/vouch/client";
 import { formatDateTime, shortKey } from "@/lib/format";
 
 import { checkRoomId, stateInfo } from "../labels";
@@ -50,16 +50,16 @@ export function RoomList({ owner }: { owner: Owner }) {
     setChecking(true);
     setError(null);
     try {
-      // Only keep ids Accord confirms exist.
+      // Only keep ids Vouch confirms exist.
       await client.fetchQuery(roomQuery(id));
       saved.addRoom(owner.publicKey, id, Date.now());
       setValue("");
       toast({ title: "Following the room", tone: "success" });
     } catch (err) {
       setError(
-        err instanceof AccordError && err.code === "not_found"
-          ? "Accord has no room with that id."
-          : describeAccordError(err),
+        err instanceof VouchError && err.code === "not_found"
+          ? "Vouch has no room with that id."
+          : describeVouchError(err),
       );
     } finally {
       setChecking(false);
@@ -154,7 +154,7 @@ export function RoomList({ owner }: { owner: Owner }) {
                     </>
                   ) : q?.isError ? (
                     <TableCell colSpan={5} className="text-sm text-ink-muted">
-                      {describeAccordError(q.error)}{" "}
+                      {describeVouchError(q.error)}{" "}
                       <Button variant="link" size="sm" className="h-auto p-0" onClick={() => q.refetch()}>
                         Try again
                       </Button>

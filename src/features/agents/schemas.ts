@@ -1,9 +1,9 @@
 import bs58 from "bs58";
 import { z } from "zod";
 
-import type { MandateInput } from "@/lib/accord/api";
-import { isPublicKey } from "@/lib/accord/canonical";
-import type { Mandate } from "@/lib/accord/schemas";
+import type { MandateInput } from "@/lib/vouch/api";
+import { isPublicKey } from "@/lib/vouch/canonical";
+import type { Mandate } from "@/lib/vouch/schemas";
 import { usdcToMicro } from "@/lib/format";
 
 export const durationOptions = ["7", "30", "90", "365"] as const;
@@ -23,7 +23,7 @@ export const keyList = (v: string) =>
     .filter(Boolean);
 
 /**
- * The mandate form. Rules are Accord's (src/domain/mandate.ts): a buyer
+ * The mandate form. Rules are Vouch's (src/domain/mandate.ts): a buyer
  * needs a maximum, at least one item type, keys are base58 public keys,
  * and an empty counterparty list means anyone.
  */

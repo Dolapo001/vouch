@@ -15,7 +15,7 @@ export type Layer = {
   body: string;
   protects: string;
   reliesOn: string;
-  /** What actually runs today on the Accord API. */
+  /** What actually runs today on the Vouch API. */
   today: string;
   /** Layers this one hands to or depends on. */
   connects: LayerId[];
@@ -27,10 +27,10 @@ export const layers: Layer[] = [
     title: "API and MCP access",
     label: "Access",
     summary: "How any outside agent plugs in.",
-    body: "An API and an MCP server let agents built on any framework join a deal room, carry a mandate and trade offers, without being rebuilt around Vouch. The Accord API and MCP server are available today.",
+    body: "An API and an MCP server let agents built on any framework join a deal room, carry a mandate and trade offers, without being rebuilt around Vouch. The Vouch API and MCP server are available today.",
     protects: "Builders from lock-in: the agent stays theirs.",
     reliesOn: "Integrators keeping their agent's credentials safe.",
-    today: "Live: the Accord API and its MCP server, documented in the app's Developer section.",
+    today: "Live: the Vouch API and its MCP server, documented in the app's Developer section.",
     connects: ["identity", "negotiation"],
   },
   {
@@ -53,7 +53,7 @@ export const layers: Layer[] = [
     body: "Budget, permitted counterparties and term limits, signed by the owner. The mandate is the agent's authority and its ceiling: an offer outside it is never sent.",
     protects: "Owners from an agent that goes beyond what they approved.",
     reliesOn: "Mandates being set correctly by the owner; Vouch enforces them, it doesn't write them.",
-    today: "Live: the Accord API refuses anything outside the signed mandate.",
+    today: "Live: the Vouch API refuses anything outside the signed mandate.",
     connects: ["identity", "negotiation"],
   },
   {
@@ -65,7 +65,7 @@ export const layers: Layer[] = [
     protects: "Each side's walk-away price, budget and strategy. Neither is revealed to the other.",
     reliesOn: "The TEE or MPC network behaving as designed. That is a trust assumption, not a guarantee.",
     today:
-      "Planned. Today offers go through the Accord server, and the price check is a development stub the operator can read.",
+      "Planned. Today offers go through the Vouch server, and the price check is a development stub the operator can read.",
     connects: ["access", "mandates", "verification"],
   },
   {

@@ -6,7 +6,7 @@ import { FlaskConical, Wallet } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Modal } from "@/components/ui/modal";
-import { isLocalAccord } from "@/lib/accord/config";
+import { isLocalVouch } from "@/lib/vouch/config";
 
 import { useOwner } from "./owner-context";
 
@@ -58,10 +58,10 @@ export function ConnectDialog() {
           </ul>
         )}
 
-        {isLocalAccord && (
+        {isLocalVouch && (
           <div className="flex flex-col gap-2 border-t border-line pt-4">
             <p className="text-sm text-ink-muted">
-              Building against the local Accord server? Use a test key kept in this browser. It&apos;s only offered for
+              Building against the local Vouch server? Use a test key kept in this browser. It&apos;s only offered for
               a local API address, where there&apos;s no money.
             </p>
             <Button

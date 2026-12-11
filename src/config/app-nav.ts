@@ -37,7 +37,7 @@ export const appNav: AppNavItem[] = [
     slug: "developer",
     label: "Developer",
     icon: Code2,
-    description: "The Accord API and MCP server.",
+    description: "The Vouch API and MCP server.",
     phase: "Phase 07",
   },
   {

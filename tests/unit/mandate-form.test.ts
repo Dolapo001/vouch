@@ -41,7 +41,7 @@ describe("mandate form rules", () => {
 });
 
 describe("form ↔ mandate", () => {
-  it("builds Accord's mandate fields in micro units", () => {
+  it("builds Vouch's mandate fields in micro units", () => {
     const now = 1_000;
     const m = toMandateInput({ ...valid, apiCredits: false, days: "7" }, now);
     expect(m).toEqual({

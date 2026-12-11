@@ -7,7 +7,7 @@ import { Chapter } from "../chapter";
 
 /**
  * Chapter 6: Certainty. Where things stand, stated plainly: what runs
- * today on the Accord API, what's still planned, and what each part
+ * today on the Vouch API, what's still planned, and what each part
  * rests on. Nothing planned is described as live.
  */
 

@@ -495,28 +495,28 @@ DEVELOPER PORTAL: Build a developer experience for external agents and applicati
 **Objective:** Replace mock data with real backend functionality. **Starts only when backend API contracts are available.**
 
 ### Prerequisites
-- [x] Backend docs received: Accord `frontend.md` from github.com/Adefolabi/accord @ 886ceb5, saved as [docs/backend/ACCORD-API.md](docs/backend/ACCORD-API.md) (no OpenAPI spec)
+- [x] Backend docs received: Vouch `frontend.md` from github.com/Adefolabi/vouch @ 886ceb5, saved as [docs/backend/VOUCH-API.md](docs/backend/VOUCH-API.md) (no OpenAPI spec)
 - [x] Authentication confirmed: ed25519 request signing by the agent key; owners sign mandates with a wallet
 - [x] Real-time transport confirmed: none; poll `GET /rooms/:id`
-- [x] Local Accord server runs from `../accord` (`CORS_ORIGINS=http://localhost:3000 npm run dev`, port 8787); owner flow checked end to end
+- [x] Local Vouch server runs from `../vouch-api` (`CORS_ORIGINS=http://localhost:3000 npm run dev`, port 8787); owner flow checked end to end
 - [x] Owner wallet signing: Solana wallet adapter (core packages, our own connect dialog)
 
 ### Decisions (2026-12-11)
 - **The app is an owner console.** Owners register agents (sign a mandate with their wallet), revoke them, and follow rooms through `GET /public/rooms/:id`. Agents run outside the browser (MCP). No agent keys in the browser or the server.
 - **Room ids are kept by the app.** `GET /rooms` lists rooms only for a signing agent, and there's no owner read of agents or mandates, so the console stores the agents it registered and the room ids the owner adds (in the browser).
 - **Direct browser calls.** The server allows listed origins (`CORS_ORIGINS`); no proxy, so each user keeps their own rate limit.
-- **Honest copy.** Accord isn't private yet: the price-zone engine is a readable stub, amounts and parties are public on chain, escrow is a Squads multisig. Screens showing real data say what's live; marketing marks privacy features as planned.
+- **Honest copy.** Vouch isn't private yet: the price-zone engine is a readable stub, amounts and parties are public on chain, escrow is a Squads multisig. Screens showing real data say what's live; marketing marks privacy features as planned.
 - **Remove what the API doesn't support:** organisations and the switcher, approvals, audit requests and view-key management, agent names, permissions and pausing, per-deal limits and the approval rule, offers and terms for owners, and the sample-data lists.
 - **Build against the local server only.** The hosted server is mainnet with real USDC.
 
 ### Integration areas
-- [x] Typed API client (`lib/accord`: signing, Zod-validated responses, plain-language errors)
+- [x] Typed API client (`lib/vouch`: signing, Zod-validated responses, plain-language errors)
 - [x] Authentication: owner wallet signs mandates and revocations; local test key for the local server only
-- [x] Organisation and account data: n/a in Accord (removed); owner = connected wallet
+- [x] Organisation and account data: n/a in Vouch (removed); owner = connected wallet
 - [x] Deal-room retrieval: public view by id, polled. Creating rooms is the agents' job (not available to owners)
 - [x] Negotiation events: state, signatures and agreement hash from the public view (owners can't read offers)
 - [x] Mandate operations: register, sign new limits (re-register), revoke
-- [x] Agent operations: register and revoke (Accord has no pause, names or listing)
+- [x] Agent operations: register and revoke (Vouch has no pause, names or listing)
 - [x] Confidential computation status: not exposed to owners; the engine is a development stub (stated in the UI)
 - [x] Agreement verification: hash and both signatures shown; hash check before signing documented for agents
 - [x] Escrow information: funded flag from the public view (details are party-only)
@@ -528,7 +528,7 @@ DEVELOPER PORTAL: Build a developer experience for external agents and applicati
 - [x] TanStack Query for server state
 - [x] Request validation and response typing
 - [x] Error handling, loading and empty states
-- [x] Optimistic updates only where safe (none: every action waits for Accord)
+- [x] Optimistic updates only where safe (none: every action waits for Vouch)
 - [x] Cache invalidation (room queries shared by key; polling stops on final states)
 - [x] Pagination where supported (n/a: no owner list endpoints)
 - [x] No secrets or sensitive credentials in client code
@@ -581,7 +581,7 @@ Never expose secret keys or sensitive credentials in client-side code. For real-
 - [x] Page and navigation tests
 - [x] Form validation tests
 - [x] Critical workflow tests (owner journey end to end)
-- [x] API integration tests (mocked unit tests + real local Accord in e2e)
+- [x] API integration tests (mocked unit tests + real local Vouch in e2e)
 - [x] Mobile viewport testing
 
 ### Critical journeys

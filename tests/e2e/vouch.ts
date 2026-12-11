@@ -1,10 +1,10 @@
 import bs58 from "bs58";
 import nacl from "tweetnacl";
 
-import { canonicalize } from "../../src/lib/accord/canonical";
+import { canonicalize } from "../../src/lib/vouch/canonical";
 
-/** Talks to the local Accord server as agents and owners, for test setup. */
-export const ACCORD_URL = "http://127.0.0.1:8787";
+/** Talks to the local Vouch server as agents and owners, for test setup. */
+export const VOUCH_URL = "http://127.0.0.1:8787";
 
 export type Key = { publicKey: string; secretKey: Uint8Array };
 export const newKey = (): Key => {
@@ -23,7 +23,7 @@ export async function call(method: "GET" | "POST", path: string, body?: unknown,
     headers["x-nonce"] = nonce;
     headers["x-signature"] = sign(agent, canonicalize({ method, path, body: body ?? null, timestamp, nonce }));
   }
-  const res = await fetch(ACCORD_URL + path, {
+  const res = await fetch(VOUCH_URL + path, {
     method,
     headers,
     body: body === undefined ? undefined : JSON.stringify(body),

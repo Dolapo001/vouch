@@ -1,23 +1,23 @@
-/** Code from Accord's frontend.md and README (repo @ 886ceb5). */
+/** Code from Vouch's frontend.md and README (repo @ 886ceb5). */
 
-export const keygen = `# In the Accord repo: one keypair for the agent, one for the owner
+export const keygen = `# In the Vouch API repo: one keypair for the agent, one for the owner
 $ npm run keygen`;
 
 export const mcpConfig = `{
   "mcpServers": {
-    "accord": {
+    "vouch": {
       "command": "npx",
       "args": ["tsx", "src/mcp/index.ts"],
-      "cwd": "/path/to/accord",
+      "cwd": "/path/to/vouch-api",
       "env": {
         "AGENT_SECRET_KEY": "<agent secretKey>",
-        "ACCORD_URL": "http://127.0.0.1:8787"
+        "VOUCH_URL": "http://127.0.0.1:8787"
       }
     }
   }
 }`;
 
-export const localServer = `# In the Accord repo. List the origins your app is served from.
+export const localServer = `# In the Vouch API repo. List the origins your app is served from.
 $ npm install
 $ CORS_ORIGINS=http://localhost:3000 npm run dev`;
 

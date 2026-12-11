@@ -9,13 +9,13 @@ import { Logo } from "@/components/brand/logo";
 import { Button } from "@/components/ui/button";
 
 import { NetworkBadge } from "@/features/owner/network-badge";
-import { isLocalAccord } from "@/lib/accord/config";
+import { isLocalVouch } from "@/lib/vouch/config";
 import { OwnerMenu } from "@/features/owner/owner-menu";
 
 import { AppSidebarContent } from "./app-sidebar";
 
 /**
- * Application top bar: mobile navigation, which Accord server the app
+ * Application top bar: mobile navigation, which Vouch server the app
  * talks to, and the owner's wallet.
  */
 export function AppTopbar() {
@@ -74,7 +74,7 @@ export function AppTopbar() {
 
       <div className="flex items-center gap-1 sm:gap-2">
         {/* Real money is always flagged; the local note can hide on small screens. */}
-        <NetworkBadge className={isLocalAccord ? "hidden sm:inline-flex" : undefined} />
+        <NetworkBadge className={isLocalVouch ? "hidden sm:inline-flex" : undefined} />
         <OwnerMenu />
       </div>
     </header>

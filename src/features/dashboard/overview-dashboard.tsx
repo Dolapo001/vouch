@@ -15,7 +15,7 @@ import type { Owner } from "@/features/owner/owner-context";
 import { RequireOwner } from "@/features/owner/require-owner";
 import { useSaved } from "@/features/owner/saved";
 import { StatusPanel } from "@/features/owner/status-panel";
-import { TERMINAL_STATES } from "@/lib/accord/schemas";
+import { TERMINAL_STATES } from "@/lib/vouch/schemas";
 import { formatDateTime, shortKey } from "@/lib/format";
 import { useNow } from "@/lib/use-now";
 
@@ -117,7 +117,7 @@ function OwnerOverview({ owner }: { owner: Owner }) {
           <div className="flex flex-col items-start gap-3 px-5 py-5 text-sm text-ink-muted">
             <p>
               Register your first agent: paste its public key and sign a mandate with your wallet. The agent then works
-              through the Accord API or MCP server, within those limits.
+              through the Vouch API or MCP server, within those limits.
             </p>
             <Button asChild size="sm">
               <Link href="/app/agents">

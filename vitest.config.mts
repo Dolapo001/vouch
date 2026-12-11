@@ -8,7 +8,7 @@ export default defineConfig({
     environment: "jsdom",
     include: ["src/**/*.test.{ts,tsx}", "tests/unit/**/*.test.{ts,tsx}"],
     setupFiles: ["./tests/unit/setup.ts"],
-    env: { NEXT_PUBLIC_ACCORD_API_URL: "http://127.0.0.1:8787" },
+    env: { NEXT_PUBLIC_VOUCH_API_URL: "http://127.0.0.1:8787" },
     restoreMocks: true,
   },
 });

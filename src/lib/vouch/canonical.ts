@@ -2,8 +2,8 @@ import bs58 from "bs58";
 import nacl from "tweetnacl";
 
 /**
- * Accord's canonical JSON: keys sorted, no spaces. Everything signed or
- * hashed goes through this (from Accord's frontend.md).
+ * Vouch's canonical JSON: keys sorted, no spaces. Everything signed or
+ * hashed goes through this (from Vouch's frontend.md).
  */
 export function canonicalize(v: unknown): string {
   if (v === null || typeof v !== "object") {
@@ -33,7 +33,7 @@ export function newKeypair(): Keypair {
 
 export const signText = (key: Keypair, text: string) => bs58.encode(nacl.sign.detached(utf8(text), key.secretKey));
 
-/** A Solana / Accord public key: base58, 32 bytes. */
+/** A Solana / Vouch public key: base58, 32 bytes. */
 export function isPublicKey(value: string): boolean {
   try {
     return bs58.decode(value).length === 32;

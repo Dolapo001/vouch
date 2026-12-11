@@ -13,7 +13,7 @@ export default function OverviewPage() {
     <div className="flex flex-col gap-8">
       <PageHeader
         title="Overview"
-        description="Your agents, the rooms you follow and the Accord API you're connected to."
+        description="Your agents, the rooms you follow and the Vouch API you're connected to."
       />
       <OverviewDashboard />
     </div>

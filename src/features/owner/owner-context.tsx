@@ -5,8 +5,8 @@ import bs58 from "bs58";
 import nacl from "tweetnacl";
 import { createContext, useCallback, useContext, useMemo, useState, useSyncExternalStore, type ReactNode } from "react";
 
-import type { OwnerSigner } from "@/lib/accord/api";
-import { isLocalAccord } from "@/lib/accord/config";
+import type { OwnerSigner } from "@/lib/vouch/api";
+import { isLocalVouch } from "@/lib/vouch/config";
 
 export type Owner = {
   publicKey: string;
@@ -30,14 +30,14 @@ type OwnerState = {
 const OwnerContext = createContext<OwnerState | null>(null);
 
 /* Local test key: only offered when the app points at the local server. */
-const TEST_KEY = "vouch:accord:test-owner";
+const TEST_KEY = "vouch:api:test-owner";
 const testListeners = new Set<() => void>();
 let testCache: { publicKey: string; secretKey: Uint8Array } | null | undefined;
 
 function readTestKey() {
   if (testCache !== undefined) return testCache;
   testCache = null;
-  if (!isLocalAccord) return testCache;
+  if (!isLocalVouch) return testCache;
   try {
     const raw = localStorage.getItem(TEST_KEY);
     if (raw) {
@@ -105,7 +105,7 @@ export function OwnerProvider({ children }: { children: ReactNode }) {
       connectOpen,
       setConnectOpen,
       startTestKey: () => {
-        if (!isLocalAccord) return;
+        if (!isLocalVouch) return;
         if (!readTestKey()) setTestKey(nacl.sign.keyPair().secretKey);
       },
       disconnect,

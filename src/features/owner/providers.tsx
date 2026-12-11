@@ -5,7 +5,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { useState, type ReactNode } from "react";
 
 import { useToast } from "@/components/ui/toast";
-import { AccordError } from "@/lib/accord/client";
+import { VouchError } from "@/lib/vouch/client";
 
 import { OwnerProvider } from "./owner-context";
 
@@ -22,7 +22,7 @@ export function AppProviders({ children }: { children: ReactNode }) {
           queries: {
             // Don't retry what won't change: bad input, missing rooms, refusals.
             retry: (count, e) =>
-              count < 2 && !(e instanceof AccordError && e.status >= 400 && e.status < 500 && e.status !== 429),
+              count < 2 && !(e instanceof VouchError && e.status >= 400 && e.status < 500 && e.status !== 429),
             refetchOnWindowFocus: true,
           },
         },

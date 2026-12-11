@@ -45,7 +45,7 @@ export function SettingsView() {
 
       <Panel
         title="Kept in this browser"
-        description="Accord can't list an owner's agents or rooms, so the console remembers them here"
+        description="Vouch can't list an owner's agents or rooms, so the console remembers them here"
         className="lg:col-span-2"
       >
         {owner ? (
@@ -58,7 +58,7 @@ export function SettingsView() {
             />
             <div className="flex flex-col items-start gap-2 border-t border-line px-5 py-4">
               <p className="text-xs text-ink-muted">
-                Clearing only removes the list from this browser. Agents stay registered on Accord, and active ones keep
+                Clearing only removes the list from this browser. Agents stay registered on Vouch, and active ones keep
                 their mandates.
               </p>
               <Button
@@ -81,7 +81,7 @@ export function SettingsView() {
         onOpenChange={setClearing}
         tone="danger"
         title="Clear this browser's list?"
-        description={`Forgets ${data.agents.length} agents and ${data.rooms.length} rooms here. Accord can't give them back, so note any agent keys you'll need to revoke later.`}
+        description={`Forgets ${data.agents.length} agents and ${data.rooms.length} rooms here. Vouch can't give them back, so note any agent keys you'll need to revoke later.`}
         confirmLabel="Clear"
         onConfirm={() => {
           if (!owner) return;

@@ -274,17 +274,17 @@ Tracks completed work, architectural decisions, known issues and outstanding tas
 - Supply the approved logo assets.
 - Decide where "Documentation" should point (the developer portal is a candidate).
 
-## Phase 07 — Backend Integration (Accord)
+## Phase 07 — Backend Integration (Vouch)
 
 **Status:** accepted 2026-12-11.
 
-The backend is the Accord API (github.com/Adefolabi/accord @ 886ceb5; contract in [docs/backend/ACCORD-API.md](backend/ACCORD-API.md)). Decisions are in the ROADMAP: an owner console only, honest about privacy, with unsupported screens removed.
+The backend is the Vouch API (github.com/Adefolabi/vouch @ 886ceb5; contract in [docs/backend/VOUCH-API.md](backend/VOUCH-API.md)). Decisions are in the ROADMAP: an owner console only, honest about privacy, with unsupported screens removed.
 
 ### Completed
-- **Accord client** (`lib/accord`)
-  - Canonical JSON and ed25519 request signing, as in Accord's own client.
+- **Vouch client** (`lib/vouch`)
+  - Canonical JSON and ed25519 request signing, as in Vouch's own client.
   - Zod-validated responses, and error codes explained in plain language.
-  - The API address comes from `NEXT_PUBLIC_ACCORD_API_URL`.
+  - The API address comes from `NEXT_PUBLIC_VOUCH_API_URL`.
 - **Owner identity**
   - The Solana wallet adapter, behind our own palette-styled connect dialog.
   - Against a local API only, a test key kept in this browser. Discarding it asks for confirmation.
@@ -294,48 +294,48 @@ The backend is the Accord API (github.com/Adefolabi/accord @ 886ceb5; contract i
   - Sign new limits, which re-registers the agent.
   - Revoke (permanent), with confirmation.
   - The form refuses pasted private keys and invalid public keys.
-  - Agents are saved in this browser only after Accord confirms, because owners can't list them.
+  - Agents are saved in this browser only after Vouch confirms, because owners can't list them.
 - **Deal rooms**
-  - Follow a room by id; the id is saved only if Accord has the room.
+  - Follow a room by id; the id is saved only if Vouch has the room.
   - The public view is polled every 5 seconds until the room is final.
-  - Rooms show progress through Accord's states, the parties (marking your agents), signatures, the agreement hash, funded, and whether the room is sealed.
+  - Rooms show progress through Vouch's states, the parties (marking your agents), signatures, the agreement hash, funded, and whether the room is sealed.
   - A "What this view can't show" panel.
 - **Overview and Settings**: real counts, the API status, "what's live" caveats, and clearing this browser's list.
-- **Developer portal**: real endpoints, signing, room lifecycle, the MCP server (config and 21 tools), polling, errors and limits, code from Accord's docs, and an end-to-end guide.
+- **Developer portal**: real endpoints, signing, room lifecycle, the MCP server (config and 21 tools), polling, errors and limits, code from Vouch's docs, and an end-to-end guide.
 - **Removed:** organisations, notifications, mandates as separate screens, approvals, escrow, audit, and all sample data and services.
 - **Honest copy**
   - Security section is now "Built to be private. Not private yet", with live vs planned items.
   - Every protocol pillar and architecture layer has a "Today" line.
   - The hero, the site description, the sealed-deal illustration and the simulator say privacy is planned.
 
-### Verified against the local Accord server
-- Registered two agents through the UI (Accord returned 201).
+### Verified against the local Vouch server
+- Registered two agents through the UI (Vouch returned 201).
 - The test agents opened a room; it appeared as negotiating and open.
 - A cancel made by the agent showed up on its own within 5 s, and polling then stopped.
-- After a revoke in the UI, Accord returns `403 agent has no active mandate`.
-- Re-registering a revoked agent shows Accord's refusal and saves nothing.
+- After a revoke in the UI, Vouch returns `403 agent has no active mandate`.
+- Re-registering a revoked agent shows Vouch's refusal and saves nothing.
 - Following an unknown id and an invalid id both show errors.
 - Lint, typecheck and build pass. No overflow at 375 px on any app page or the home page.
 
 ### Decisions
 | Decision | Why |
 |---|---|
-| Call Accord directly from the browser (CORS_ORIGINS), no proxy | Accord's guide: a proxy would make users share one rate limit |
-| Keep agents and room ids in localStorage, keyed by owner and API address | Owners can't list or read them back from Accord |
+| Call Vouch directly from the browser (CORS_ORIGINS), no proxy | Vouch's guide: a proxy would make users share one rate limit |
+| Keep agents and room ids in localStorage, keyed by owner and API address | Owners can't list or read them back from Vouch |
 | Wallet adapter core, no `react-ui` | Its modal's default colours aren't in the palette |
 | Local test key only for local API addresses | The browser pane has no wallet extension; no money is involved locally |
-| "Maximum per deal" for `max_total_micro` | Accord checks it against each deal's total, not a running total |
+| "Maximum per deal" for `max_total_micro` | Vouch checks it against each deal's total, not a running total |
 
 ### Known issues
 - `npm audit` reports 10 moderate vulnerabilities in transitive dependencies of the Solana packages. They aren't fixed, because `--force` would change major versions.
 - Not tested with a real wallet extension: the built-in browser has none. Wallet signing goes through the adapter's `signMessage`.
-- Agents and room ids live only in the browser that saved them. Accord can't give them back.
-- An owner can't see a room's terms, price or escrow details. That's Accord's design, and it's stated in the UI.
+- Agents and room ids live only in the browser that saved them. Vouch can't give them back.
+- An owner can't see a room's terms, price or escrow details. That's Vouch's design, and it's stated in the UI.
 - Keyboard use was spot-checked, not fully audited.
 
 ### Outstanding before Phase 08
 - Test wallet connect and signing with a real extension (Phantom, Solflare or Backpack) on the local server.
-- Decide whether owners should get any agent-side views (they'd need the agent key, which Accord warns against keeping in a browser).
+- Decide whether owners should get any agent-side views (they'd need the agent key, which Vouch warns against keeping in a browser).
 - Supply the approved logo assets.
 
 ## Phase 08 — Polish, Testing & Deployment
@@ -354,7 +354,7 @@ Decisions: Vitest and Playwright for tests; deploy to Vercel; error reporting on
 | "Documentation" nav was a disabled placeholder though docs now exist | Links to `/app/developer` |
 | "With Vouch" comparison implied privacy was live | Caption says it's the planned design |
 | No error, not-found or global-error pages | Added, in the palette. They show no error details |
-| No security headers | CSP (connect-src limited to the Accord origin), frame, referrer, permissions, HSTS. `X-Powered-By` removed |
+| No security headers | CSP (connect-src limited to the Vouch origin), frame, referrer, permissions, HSTS. `X-Powered-By` removed |
 | No tests | 36 unit and component tests, plus 26 Playwright journeys |
 | README described the product as privacy-first and listed old routes | Rewritten |
 | `@types/node` was 20 while Node is 24, which blocked Vitest | Raised to 24 |
@@ -385,15 +385,15 @@ Decisions: Vitest and Playwright for tests; deploy to Vercel; error reporting on
 
 - **Tests** (`npm run test`, `npm run test:e2e`):
   - Unit: canonical JSON; request signing (signatures verified); fresh nonces; error mapping, including rate limits and CORS; contract checks; owner register and revoke payloads; the mandate rules; USDC maths; room labels; scrubbing.
-  - Component: the register dialog signs and sends, saves only after Accord accepts, sends nothing when invalid, and explains refusals.
-  - Journeys, against the production build and the real local Accord:
-    - connect a test key, register an agent, follow its room (duplicate and unknown ids refused), see Open → Negotiating → Cancelled update live, revoke it, and confirm Accord then refuses that agent with 403;
+  - Component: the register dialog signs and sends, saves only after Vouch accepts, sends nothing when invalid, and explains refusals.
+  - Journeys, against the production build and the real local Vouch:
+    - connect a test key, register an agent, follow its room (duplicate and unknown ids refused), see Open → Negotiating → Cancelled update live, revoke it, and confirm Vouch then refuses that agent with 403;
     - marketing navigation, the simulator, console navigation, developer anchors, 404, security headers, mobile layout and reduced motion.
 
 ### Known issues and limitations
 - **Not tested with a real wallet extension.** The test browsers have none, so wallet signing is covered only by the adapter's `signMessage` path. Do this before launch.
-- **Lists are kept per browser.** Accord has no owner endpoints to list agents or check their status, so the console shows what this browser saved. If Accord forgets an agent (a local server without `DATABASE_PATH`, for example), the console still shows it as Active.
-- **Local Accord without a database file forgets everything on restart.** The console handles it ("Accord has no room with this id").
+- **Lists are kept per browser.** Vouch has no owner endpoints to list agents or check their status, so the console shows what this browser saved. If Vouch forgets an agent (a local server without `DATABASE_PATH`, for example), the console still shows it as Active.
+- **Local Vouch without a database file forgets everything on restart.** The console handles it ("Vouch has no room with this id").
 - **Anchor clicks in the first second** after load can land slightly off: the scroll stories add about 370 px of height once they set up. No CLS, because it's below the fold.
 - **JS weight**: the Solana wallet libraries add about 250 KB to the console. A possible improvement is to load the wallet adapter only when the connect dialog opens.
 - **CSP** allows `'unsafe-inline'` scripts, because Next.js inlines its bootstrap. A nonce-based CSP would need dynamic rendering on every page.
@@ -405,10 +405,10 @@ Decisions: Vitest and Playwright for tests; deploy to Vercel; error reporting on
 ### Production readiness: honest assessment
 - **Marketing site**: ready to deploy. It's accessible and fast, and it is clear that privacy is planned.
 - **Owner console**:
-  - Works end to end against a local Accord with a test key.
-  - Before pointing it at the hosted server (mainnet, real USDC), test it with a real wallet extension (Phantom, Solflare or Backpack). Do one small register/revoke against a non-production Accord first.
-  - Accord itself is unaudited and not private yet. The UI says so wherever it matters.
+  - Works end to end against a local Vouch with a test key.
+  - Before pointing it at the hosted server (mainnet, real USDC), test it with a real wallet extension (Phantom, Solflare or Backpack). Do one small register/revoke against a non-production Vouch first.
+  - Vouch itself is unaudited and not private yet. The UI says so wherever it matters.
 - **Deployment requirements**: see [DEPLOYMENT.md](DEPLOYMENT.md). In short:
-  - set `NEXT_PUBLIC_ACCORD_API_URL`;
-  - add the site's origin to Accord's `CORS_ORIGINS`;
+  - set `NEXT_PUBLIC_VOUCH_API_URL`;
+  - add the site's origin to Vouch's `CORS_ORIGINS`;
   - redeploy after changing either.

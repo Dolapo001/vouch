@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { ROOM_STATES } from "@/lib/accord/schemas";
+import { ROOM_STATES } from "@/lib/vouch/schemas";
 import { MAIN_PATH, checkRoomId, stateInfo } from "@/features/deal-rooms/labels";
 import { formatUsdcMicro, shortKey, usdcToMicro } from "@/lib/format";
 import { scrub, toReport } from "@/lib/report-error";
@@ -26,7 +26,7 @@ describe("USDC amounts", () => {
 });
 
 describe("room labels", () => {
-  it("has a label for every Accord state", () => {
+  it("has a label for every Vouch state", () => {
     for (const s of ROOM_STATES) expect(stateInfo[s].label).toBeTruthy();
     expect(MAIN_PATH.every((s) => ROOM_STATES.includes(s))).toBe(true);
   });
