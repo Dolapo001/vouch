@@ -86,7 +86,7 @@ No additional brand accents. No purple, electric blue, neon, or generic Web3 gra
 - [x] Types and validation schemas
 
 ### Open item
-- [ ] Approved logo files added to `public/brand/` (placeholder wordmark in use until then)
+- [x] Approved logo files added to `public/brand/` (from the brand kit; swap for master vectors before release)
 
 ### Deliverables
 - [x] Project architecture

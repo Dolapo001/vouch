@@ -9,7 +9,7 @@ export function MarketingFooter() {
     <footer className="bg-inverse text-ink-inverse">
       <div className="container-content grid gap-12 py-16 md:grid-cols-[1.4fr_1fr_1fr] md:py-20">
         <div className="flex flex-col gap-4">
-          <Logo tone="inverse" />
+          <Logo tone="inverse" className="self-start" />
           <p className="max-w-xs font-display text-xl text-ink-inverse/80 italic">{site.tagline}</p>
         </div>
 

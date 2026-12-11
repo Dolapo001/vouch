@@ -48,3 +48,7 @@ next-env.d.ts
 
 # local Claude Code settings
 .claude/settings.local.json
+
+# brand kit source (logo, favicon, icons and share image used by the site
+# are copied into public/brand/ and src/app/; the rest stays local)
+/Vouch Brand Kit/

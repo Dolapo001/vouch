@@ -20,7 +20,7 @@ src/
 │   ├── ui/                      Design-system primitives. No product knowledge.
 │   ├── motion/                  Motion helpers: Reveal, Magnetic, LayeredGlass, MotionProvider
 │   ├── layout/                  Shell pieces: headers, footer, sidebar, top bar, PageHeader
-│   └── brand/                   Logo (placeholder until the approved asset is added)
+│   └── brand/                   Logo (approved brand-kit SVGs from public/brand/)
 │
 ├── features/                    Product features: owner, agents, deal-rooms, dashboard, developer, settings…
 │   ├── design-system/           Showcase used by /design-system

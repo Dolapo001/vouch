@@ -399,7 +399,7 @@ Decisions: Vitest and Playwright for tests; deploy to Vercel; error reporting on
 - **CSP** allows `'unsafe-inline'` scripts, because Next.js inlines its bootstrap. A nonce-based CSP would need dynamic rendering on every page.
 - `npm audit`: the same 10 moderate findings in the Solana packages' dependencies. The test tools added none.
 - **Formatting**: Prettier flags some Markdown docs, `tsconfig.json` and `CLAUDE.md`. All code is formatted.
-- **Logo**: the approved logo assets still haven't been supplied.
+- **Logo**: the brand-kit logo, favicon, app icons and share image are in use. The kit's logo files were traced from the reference image; swap in the original master vectors (same file names in `public/brand/`) before public release.
 - **No CI**: the project isn't a git repository yet. `npm run check` and `npm run test:e2e` are ready to wire into one.
 
 ### Production readiness: honest assessment

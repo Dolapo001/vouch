@@ -92,8 +92,23 @@ Rules: only over a background worth seeing through; never on list rows; prefer `
 | GlassPanel | `ui/glass.tsx` | See materials above |
 | Reveal, Magnetic, LayeredGlass | `motion/*` | Reduced-motion and touch aware |
 | PageHeader | `layout/page-header.tsx` | Title, description, breadcrumbs, actions, meta |
-| Logo | `brand/logo.tsx` | **Placeholder**: see below |
+| Logo | `brand/logo.tsx` | Approved brand-kit files: see below |
 
 ## Logo
 
-The approved convergence symbol and lowercase wordmark are **not in the repo yet**. `Logo` renders the plain lowercase name "vouch" in Newsreader with no symbol, so we don't draw or approximate the real mark. When the files arrive, put them in `public/brand/` and replace the `<span>` in `components/brand/logo.tsx`. Every usage goes through that component.
+`Logo` (`components/brand/logo.tsx`) renders the approved convergence symbol, lowercase wordmark and terracotta full stop from `public/brand/`. Every usage goes through that component.
+
+| Prop | Values | File |
+|---|---|---|
+| `variant="lockup"` (default) | `tone="ink"` / `tone="inverse"` | `lockup-color.svg` / `lockup-white.svg` |
+| `variant="wordmark"` | `ink` / `inverse` | `wordmark-graphite.svg` / `wordmark-white.svg` |
+| `variant="symbol"` | either | `symbol-color.svg` |
+
+Rules from the brand kit (`Vouch Brand Kit/03 Brand guidelines`):
+- Full colour on warm white or sand; `inverse` on graphite. Never recolour, rotate, stretch, add glows or place it on busy backgrounds.
+- Minimum widths: lockup 120 px, wordmark 80 px, symbol 20 px. Size with a height class (default `h-6`, symbol `h-5`).
+- Keep clear space of half the symbol height on every side.
+
+Icons and share images are Next.js metadata files in `src/app/`: `favicon.ico`, `icon.png` (192 px), `apple-icon.png` (180 px, opaque warm white), and `opengraph-image.png` / `twitter-image.png` (brand kit graphic 01, 1200×627) with `.alt.txt` files.
+
+The brand kit itself (`/Vouch Brand Kit/`) is gitignored; the files above are copies. The kit's logo files were traced from the approved reference image: replace them with the original master vectors, keeping the same file names, before public release.
