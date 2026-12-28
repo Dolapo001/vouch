@@ -55,7 +55,7 @@ Requires Node 20.9+ (developed on Node 24). For `test:e2e`, install the browser 
 - [docs/PROGRESS.md](docs/PROGRESS.md): completed work, decisions, known issues, production readiness
 - [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md): deploying to Vercel
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): structure and the Vouch integration
-- [docs/DESIGN-SYSTEM.md](docs/DESIGN-SYSTEM.md), [docs/DESIGN-SPEC.md](docs/DESIGN-SPEC.md): visual system
+- [docs/DESIGN-SYSTEM.md](docs/DESIGN-SYSTEM.md), [docs/DESIGN-SPEC.md](docs/DESIGN-SPEC.md): visual system tyess
 
 ## Stack
 
