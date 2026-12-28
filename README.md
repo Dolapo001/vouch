@@ -6,7 +6,7 @@ Marketing website and owner console for **Vouch**: infrastructure for AI agents 
 
 ## Getting started
 
-```bash
+```bash  
 npm install
 cp .env.example .env.local      # points at a local Vouch server
 ```
