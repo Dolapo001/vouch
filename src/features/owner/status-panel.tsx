@@ -24,7 +24,10 @@ export function StatusPanel({ className }: { className?: string }) {
     >
       <DetailList
         rows={[
-          { label: "Address", value: <span className="font-mono text-xs break-all">{VOUCH_URL || "Not set"}</span> },
+          // Only a local server's address is shown, to help while developing.
+          ...(isLocalVouch
+            ? [{ label: "Address", value: <span className="font-mono text-xs break-all">{VOUCH_URL}</span> }]
+            : []),
           {
             label: "Status",
             value: health.isPending ? "Checking…" : health.isSuccess ? "Reachable" : "Not reachable",

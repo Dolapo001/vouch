@@ -1,7 +1,7 @@
 import { Badge } from "@/components/ui/badge";
-import { vouchHost, VOUCH_URL, isLocalVouch } from "@/lib/vouch/config";
+import { VOUCH_URL, isLocalVouch } from "@/lib/vouch/config";
 
-/** Always shows which Vouch server the app talks to, and whether real money is involved. */
+/** Always shows whether real money is involved. The hosted server's address isn't displayed. */
 export function NetworkBadge({ className }: { className?: string }) {
   if (!VOUCH_URL)
     return (
@@ -14,8 +14,8 @@ export function NetworkBadge({ className }: { className?: string }) {
       Local server · no money
     </Badge>
   ) : (
-    <Badge tone="action" className={className} title={VOUCH_URL}>
-      {vouchHost} · real USDC
+    <Badge tone="action" className={className}>
+      Vouch API · real USDC
     </Badge>
   );
 }
