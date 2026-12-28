@@ -10,6 +10,7 @@ import { Logo } from "@/components/brand/logo";
 import { Magnetic } from "@/components/motion/magnetic";
 import { Button } from "@/components/ui/button";
 import { NavLink } from "@/components/ui/navigation";
+import { TokenAddress } from "@/components/ui/token-address";
 import { appEntry, marketingNav, type MarketingNavItem } from "@/config/site";
 import { cn } from "@/lib/utils";
 
@@ -53,13 +54,14 @@ export function MarketingHeader() {
       <div className="container-content flex h-16 items-center justify-between gap-6">
         <Logo href="/" />
 
-        <nav aria-label="Primary" className="hidden items-center gap-8 lg:flex">
+        <nav aria-label="Primary" className="hidden items-center gap-5 lg:flex xl:gap-8">
           {marketingNav.map((item) => (
             <MarketingNavEntry key={item.label} item={item} />
           ))}
         </nav>
 
         <div className="flex items-center gap-2">
+          <TokenAddress compact className="h-8 py-0 whitespace-nowrap" />
           <Magnetic className="hidden sm:inline-flex">
             <Button asChild size="sm">
               <Link href={appEntry.href}>

@@ -12,6 +12,9 @@ export const site = {
     "Vouch is building the infrastructure for autonomous agents to negotiate and close business deals without exposing confidential commercial information. Agents, mandates and escrow run today; privacy features are planned.",
 } as const;
 
+/** Vouch token contract address (Solana mint). */
+export const tokenAddress = "7uWQQL8f1HJC9NAkT7XRjNV6YhveCeyMi9kSUHWypump";
+
 export type MarketingNavItem = {
   label: string;
   href: string;

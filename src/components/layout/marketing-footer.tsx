@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { Logo } from "@/components/brand/logo";
+import { TokenAddress } from "@/components/ui/token-address";
 import { appEntry, marketingNav, site } from "@/config/site";
 
 /** Graphite footer: the one strong dark surface on marketing pages. */
@@ -11,6 +12,7 @@ export function MarketingFooter() {
         <div className="flex flex-col gap-4">
           <Logo tone="inverse" className="self-start" />
           <p className="max-w-xs font-display text-xl text-ink-inverse/80 italic">{site.tagline}</p>
+          <TokenAddress tone="inverse" className="self-start" />
         </div>
 
         <nav aria-label="Footer" className="flex flex-col gap-3 text-sm">
