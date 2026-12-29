@@ -48,7 +48,7 @@ export function MarketingFooter() {
       </div>
       <div className="border-t border-ink-inverse/10">
         <div className="container-content flex flex-col gap-2 py-6 text-xs text-ink-inverse/50 sm:flex-row sm:justify-between">
-          <p>Vouch is in development. Nothing on this site represents a live transaction.</p>
+          <p>Vouch is in development and unaudited. The Agent-athon uses real USDC on Solana mainnet.</p>
           <p>{site.tagline}</p>
         </div>
       </div>
