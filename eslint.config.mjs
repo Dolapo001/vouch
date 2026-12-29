@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Built bundle from the backend repo, served as a download.
+    "public/agent-athon.mjs",
   ]),
 ]);
 

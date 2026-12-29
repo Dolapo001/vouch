@@ -35,6 +35,9 @@ export function MarketingFooter() {
           <Link href="/simulator" className="text-ink-inverse/80 hover:text-ink-inverse">
             Deal Simulator
           </Link>
+          <Link href="/agent-athon" className="text-ink-inverse/80 hover:text-ink-inverse">
+            Agent-athon
+          </Link>
           <Link href={appEntry.href} className="text-ink-inverse/80 hover:text-ink-inverse">
             {appEntry.label}
           </Link>
